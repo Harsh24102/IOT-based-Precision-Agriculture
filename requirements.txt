@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+scikit-fuzzy
+openpyxl
+jupyter
+firebase-admin
+# Raspberry Pi only:
+# Adafruit_DHT
+# RPi.GPIO
