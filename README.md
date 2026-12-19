@@ -19,6 +19,11 @@ Soil moisture (DO pin) ┘           │
                      Irrigation decision: ANFIS model / 15-rule fuzzy controller
 ```
 
+![Fuzzy controller: membership functions with one set of readings and the resulting irrigation level](docs/fuzzy_controller.png)
+
+*The 15-rule fuzzy controller on one set of readings (humidity 60 %, soil moisture 50 %,
+36 °C, rain 66 %, water level 69 mm): it recommends an irrigation level of 49.7 / 100.*
+
 | File | What it does |
 |---|---|
 | `reshestcode.py` | Reads the DHT11 every 3 s (with retries) and saves each reading to Firestore |
@@ -26,7 +31,7 @@ Soil moisture (DO pin) ┘           │
 | `MoistureSensor1.py` | Reads the soil sensor's digital output: **Wet** or **Dry** (irrigation needed) |
 | `ANFIS_MODEL_.ipynb` | Trains a Takagi–Sugeno ANFIS (hybrid learning: least squares + gradient descent) to predict litres of irrigation from moisture, temperature, humidity, rain and water level; compares it with a baseline |
 | `15_Rules_Fuzzy_logic.ipynb` | Fuzzy controller with 15 rules (scikit-fuzzy), in a 3-level and a 5-level version |
-| `Data/weather_data.csv` | Half-hourly temperature, humidity, soil moisture and rain readings (2023) |
+| `Data/weather_data.csv` | Sample dataset: half-hourly temperature, humidity, soil moisture and rain values (Jan–Mar 2023) for testing the scripts and models; not raw field readings |
 
 ## Hardware
 
@@ -64,7 +69,7 @@ pip install numpy pandas scikit-learn scikit-fuzzy matplotlib openpyxl jupyter
 jupyter notebook
 ```
 
-The ANFIS notebook expects the training file `Data/agriculture_data_for_ann.xlsx` with columns
+The training dataset is not included in this repository. The ANFIS notebook expects the training file `Data/agriculture_data_for_ann.xlsx` with columns
 `Moisture(%)`, `Temperature(C)`, `Humidity(%)`, `Rain(cm)`, `Water Level(mm)` and
 `Irrigation amount needed(l)`.
 
@@ -78,6 +83,9 @@ The ANFIS notebook expects the training file `Data/agriculture_data_for_ann.xlsx
   print "Very low" or "Low". It now reports Wet / Dry.
 - **Fuzzy notebook:** the 5-level version crashed (missing rule list, wrong term name) and the
   3-level example used a rain value outside its 0–100 range. Both now run.
+- **Fuzzy notebook chart was blank (Dec 2026):** the six-panel figure stayed empty because
+  `.view(ax=...)` ignores the axes it is given. It now draws every variable on one grid, and the
+  notebook is saved with its outputs so the results show on GitHub.
 - Firebase key paths moved to the `FIREBASE_CREDENTIALS` environment variable.
 
 **Tech:** Python · Raspberry Pi · RPi.GPIO · Adafruit_DHT · Firebase Firestore · scikit-learn ·
